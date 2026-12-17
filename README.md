@@ -24,7 +24,7 @@ Shared theme, base components and map for the Tow Now customer
   (iOS cannot present a second Modal from the root).
 - Chat (one screen for both apps, TOW-261): `ChatLayout` draws the header (photo or initials,
   call button), the privacy line, the messages (mine yellow with dark text, "sending" faded,
-  "failed" with a tap-to-retry line), the empty state, the role's quick replies and the field
+  "failed" with a tap-to-retry line, or `failedLabel` once read-only), the empty state, the role's quick replies and the field
   with the send button inside (grey until there is text). The app gives it the texts and the
   messages; it keeps the field above the keyboard itself (Android draws edge to edge:
   `chatKeyboardLift`). A second tap on the same quick reply, send or retry within
