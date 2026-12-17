@@ -70,6 +70,8 @@ export type ChatLayoutProps = {
   notice?: string | null;
   /** Shown under a failed message while the chat can send; tapping it calls `onRetry` with its id. */
   retryLabel: string;
+  /** Shown under a failed message once the chat is read-only ("Nie wysłano."): it still must not look sent. */
+  failedLabel: string;
   onRetry: (id: string) => void;
   /** `null` = read-only (the tow ended): `readOnlyText` replaces the field. */
   composer: ChatComposer | null;
@@ -113,6 +115,7 @@ export function ChatLayout({
   privacyNote,
   readOnlyText,
   retryLabel,
+  failedLabel,
   subtitle,
   title,
 }: ChatLayoutProps) {
@@ -221,6 +224,7 @@ export function ChatLayout({
               key={message.id}
               message={message}
               onRetry={composer ? retry : null}
+              failedLabel={failedLabel}
               retryLabel={retryLabel}
             />
           ))
@@ -290,12 +294,14 @@ function MessageRow({
   message,
   onRetry,
   retryLabel,
+  failedLabel,
 }: {
   author: string;
   message: ChatLayoutMessage;
   /** `null` once the chat is read-only: a failed message can no longer be sent. */
   onRetry: ((id: string) => void) | null;
   retryLabel: string;
+  failedLabel: string;
 }) {
   const { mine, status } = message;
   const failed = status === "failed";
@@ -303,7 +309,7 @@ function MessageRow({
     <View style={[styles.row, mine ? styles.rowMine : null]} testID={message.testID}>
       {/* One stop for a screen reader: who wrote it, the text and the time. */}
       <View
-        accessibilityLabel={`${author}: ${message.text}${failed ? "" : `, ${message.time}`}`}
+        accessibilityLabel={`${author}: ${message.text}, ${failed ? failedLabel : message.time}`}
         accessible
         style={[styles.row, mine ? styles.rowMine : null]}
       >
@@ -323,6 +329,12 @@ function MessageRow({
         <Pressable accessibilityRole="button" hitSlop={spacing.sm} onPress={() => onRetry(message.id)}>
           <Text style={styles.failed}>{retryLabel}</Text>
         </Pressable>
+      ) : null}
+      {failed && !onRetry ? (
+        // Read-only: nothing can be sent any more, but the message still says it was not.
+        <Text importantForAccessibility="no" accessibilityElementsHidden style={styles.failed}>
+          {failedLabel}
+        </Text>
       ) : null}
     </View>
   );
