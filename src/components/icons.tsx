@@ -53,13 +53,22 @@ export function CloseIcon({
   );
 }
 
-export function ChatIcon({ style }: Pick<IconProps, "style">) {
+/**
+ * `backgroundColor` is what the bubble sits on (its tail covers the outline with it);
+ * pass the button's fill and label colour when the button is switched off (TOW-278).
+ */
+export function ChatIcon({
+  backgroundColor = colors.surface.base,
+  color = colors.text.primary,
+  style,
+}: IconProps & { backgroundColor?: string }) {
+  const dot = [styles.chatDot, { backgroundColor: color }];
   return (
-    <View style={[styles.chatIcon, style]}>
-      <View style={styles.chatTail} />
-      <View style={styles.chatDot} />
-      <View style={styles.chatDot} />
-      <View style={styles.chatDot} />
+    <View style={[styles.chatIcon, { borderColor: color }, style]}>
+      <View style={[styles.chatTail, { backgroundColor, borderBottomColor: color, borderLeftColor: color }]} />
+      <View style={dot} />
+      <View style={dot} />
+      <View style={dot} />
     </View>
   );
 }
