@@ -3,6 +3,13 @@ export { BackArrowIcon, type BackArrowIconProps } from "./components/BackArrowIc
 export { BottomSheet, type BottomSheetProps } from "./components/BottomSheet";
 export { Button, type ButtonProps } from "./components/Button";
 export { buttonColors, type ButtonColors, type ButtonVariant } from "./components/buttonColors";
+export {
+  ChatLayout,
+  type ChatComposer,
+  type ChatLayoutMessage,
+  type ChatLayoutProps,
+} from "./components/ChatLayout";
+export { CHAT_REPEAT_GUARD_MS, createRepeatGuard } from "./components/chatGuard";
 export { ChoiceChip, type ChoiceChipProps } from "./components/ChoiceChip";
 export { CircleAction, type CircleActionProps } from "./components/CircleAction";
 export {
@@ -32,6 +39,7 @@ export {
   PlaceIcon,
   RouteGlyph,
   SearchIcon,
+  SendIcon,
 } from "./components/icons";
 export { IconButton, type IconButtonProps } from "./components/IconButton";
 export { ListRow, type ListRowProps } from "./components/ListRow";
