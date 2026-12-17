@@ -42,6 +42,22 @@ test("a switched-off filled button is grey and flat, never a faded or pale yello
   }
 });
 
+test("a switched-off secondary button is the same flat grey as a filled one (TOW-278)", () => {
+  const off = buttonColors("secondary", true);
+  assert.equal(off.backgroundColor, colors.surface.disabled);
+  assert.equal(off.color, colors.text.disabled);
+  assert.equal(off.raised, false);
+  // An invisible border (same colour as the fill) keeps the button the same size as when it works.
+  assert.equal(off.borderColor, colors.surface.disabled);
+  assert.equal(buttonColors("secondary", false).borderColor, colors.border.default);
+});
+
+test("a switched-off text-only (ghost) button stays text-only, muted", () => {
+  const off = buttonColors("ghost", true);
+  assert.equal(off.backgroundColor, "transparent");
+  assert.equal(off.color, colors.text.muted);
+});
+
 test("every variant looks different switched off than on: label colour, and fill where it has one", () => {
   for (const variant of VARIANTS) {
     const on = buttonColors(variant, false);
