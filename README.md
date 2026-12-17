@@ -22,10 +22,18 @@ Shared theme, base components and map for the Tow Now customer
   confirm the action that appears under the finger. A screen that shows `ConfirmSheetContent`
   in its own `Modal` calls `useConfirmHostPause(visible)`, so host requests wait until it closes
   (iOS cannot present a second Modal from the root).
+- Chat (one screen for both apps, TOW-261): `ChatLayout` draws the header (photo or initials,
+  call button), the privacy line, the messages (mine yellow with dark text, "sending" faded,
+  "failed" with a tap-to-retry line), the empty state, the role's quick replies and the field
+  with the send button inside (grey until there is text). The app gives it the texts and the
+  messages; it keeps the field above the keyboard itself (Android draws edge to edge:
+  `chatKeyboardLift`). A second tap on the same quick reply, send or retry within
+  `CHAT_REPEAT_GUARD_MS` is dropped (`createRepeatGuard`). `avatar.initials` overrides the
+  default initials (first two words of the name).
 - Icons drawn from Figma: `MenuIcon`, `CloseIcon`, `ChatIcon`, `PhoneIcon`,
   `SearchIcon`, `PlaceIcon`, `CrosshairIcon`, `RouteGlyph`, `MapLinkIcon`,
-  `ChevronRightIcon`, `CheckIcon`, `AddIcon`; payment marks `CardBrandMark`,
-  `CashMark`, `PaymentMethodMark`.
+  `ChevronRightIcon`, `CheckIcon`, `AddIcon`, `SendIcon` (tinted with `color`); payment marks
+  `CardBrandMark`, `CashMark`, `PaymentMethodMark`.
 - Map: `MapSurface` (Google Maps with the glossy pickup and dropoff pins, brand-colour route and
   the cab-anchored truck marker, optional "show my location" button via `locate`), marker components
   (`PIN_SIZE`, `PIN_TIP`) and the map-fit helpers.

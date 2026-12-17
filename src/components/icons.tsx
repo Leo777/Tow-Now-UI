@@ -20,6 +20,8 @@ type IconProps = {
 
 // Handset glyph exported from the Figma `btn_call` icon (24 × 24, @2x/@3x).
 const phoneIconImage = require("../../assets/icons/phone.png");
+// Paper plane, 24 × 24 stroke 2 (@2x/@3x), tinted with `color` (TOW-261).
+const sendIconImage = require("../../assets/icons/send.png");
 
 export function MenuIcon({ color = colors.text.primary, style }: IconProps) {
   const line = [styles.menuLine, { backgroundColor: color }];
@@ -82,6 +84,20 @@ export function PhoneIcon({ style }: Pick<IconProps, "style">) {
         source={phoneIconImage}
         style={styles.phoneGlyph}
         testID="phone-icon"
+      />
+    </View>
+  );
+}
+
+export function SendIcon({ color = colors.text.primary, style }: IconProps) {
+  return (
+    <View style={[styles.sendIcon, style]}>
+      <Image
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        source={sendIconImage}
+        style={[styles.sendGlyph, { tintColor: color }]}
+        testID="send-icon"
       />
     </View>
   );
@@ -324,6 +340,16 @@ const styles = StyleSheet.create({
   },
   polyline: {
     height: 24,
+    width: 24,
+  },
+  sendGlyph: {
+    height: 20,
+    width: 20,
+  },
+  sendIcon: {
+    alignItems: "center",
+    height: 24,
+    justifyContent: "center",
     width: 24,
   },
   phoneIcon: {
