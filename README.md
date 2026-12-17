@@ -12,6 +12,16 @@ Shared theme, base components and map for the Tow Now customer
   (and optionally `compactContent`) to make it collapsible: a tap on the
   handle toggles it, a vertical drag on the handle snaps it compact or
   expanded. The handle is a button labelled "Show details" / "Hide details".
+- Confirmations and notices (one style for both apps): `ConfirmSheet` (controlled; each
+  action's `onPress` closes it, only the first tap per opening counts), `ConfirmSheetContent`
+  (the same sheet inside your own `Modal`), and `showConfirmSheet()` + one `<ConfirmSheetHost />`
+  near the root as a drop-in for `Alert.alert` (one sheet at a time, the rest queue). Actions
+  run top to bottom: tone `primary` is the one safe step forward (yellow), `danger` cannot be
+  undone (red outline), `default` a plain choice; `cancelLabel` is always the last button.
+  Taps in the first 350 ms after opening are ignored, so a double tap on the trigger cannot
+  confirm the action that appears under the finger. A screen that shows `ConfirmSheetContent`
+  in its own `Modal` calls `useConfirmHostPause(visible)`, so host requests wait until it closes
+  (iOS cannot present a second Modal from the root).
 - Icons drawn from Figma: `MenuIcon`, `CloseIcon`, `ChatIcon`, `PhoneIcon`,
   `SearchIcon`, `PlaceIcon`, `CrosshairIcon`, `RouteGlyph`, `MapLinkIcon`,
   `ChevronRightIcon`, `CheckIcon`, `AddIcon`; payment marks `CardBrandMark`,

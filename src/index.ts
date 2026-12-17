@@ -5,6 +5,19 @@ export { Button, type ButtonProps } from "./components/Button";
 export { ChoiceChip, type ChoiceChipProps } from "./components/ChoiceChip";
 export { CircleAction, type CircleActionProps } from "./components/CircleAction";
 export {
+  CONFIRM_SHEET_TAP_GUARD_MS,
+  ConfirmSheet,
+  ConfirmSheetContent,
+  ConfirmSheetHost,
+  showConfirmSheet,
+  useConfirmHostPause,
+  type ConfirmAction,
+  type ConfirmRequest,
+  type ConfirmSheetContentProps,
+  type ConfirmSheetProps,
+  type ConfirmTone,
+} from "./components/ConfirmSheet";
+export {
   AddIcon,
   ChatIcon,
   CheckIcon,

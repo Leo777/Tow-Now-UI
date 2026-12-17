@@ -22,6 +22,9 @@ export const colors = {
   },
   feedback: {
     danger: "#D94D48",
+    /** Red for text and outlines on white: 5.1:1, where `danger` is 4.1:1. */
+    dangerText: "#C2413C",
+    dangerBorder: "#EBC7C5",
     success: "#26885D",
   },
   overlay: "rgba(62, 73, 88, 0.45)",
