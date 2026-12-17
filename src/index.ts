@@ -2,6 +2,7 @@ export { Avatar, initialsOf, type AvatarProps } from "./components/Avatar";
 export { BackArrowIcon, type BackArrowIconProps } from "./components/BackArrowIcon";
 export { BottomSheet, type BottomSheetProps } from "./components/BottomSheet";
 export { Button, type ButtonProps } from "./components/Button";
+export { buttonColors, type ButtonColors, type ButtonVariant } from "./components/buttonColors";
 export { ChoiceChip, type ChoiceChipProps } from "./components/ChoiceChip";
 export { CircleAction, type CircleActionProps } from "./components/CircleAction";
 export {

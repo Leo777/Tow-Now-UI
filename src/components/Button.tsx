@@ -10,10 +10,10 @@ import {
   type ViewStyle,
 } from "react-native";
 
-import { colors, radius, screen, shadow, spacing } from "../theme";
+import { radius, screen, shadow, spacing } from "../theme";
 import { typography } from "../typography";
+import { buttonColors, type ButtonVariant } from "./buttonColors";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 type ButtonSize = "default" | "compact";
 
 export type ButtonProps = Omit<PressableProps, "style" | "children"> & {
@@ -41,8 +41,8 @@ export function Button({
   ...pressableProps
 }: ButtonProps) {
   const isDisabled = disabled || loading;
-  const variantStyle = buttonVariantStyles[variant];
-  const labelStyle = buttonTextVariantStyles[variant];
+  const palette = buttonColors(variant, isDisabled);
+  const labelStyle = { color: palette.color };
 
   return (
     <Pressable
@@ -54,9 +54,12 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         size === "compact" ? styles.compact : styles.default,
-        variantStyle,
+        {
+          backgroundColor: palette.backgroundColor,
+          ...(palette.borderColor ? { borderColor: palette.borderColor, borderWidth: 1 } : null),
+        },
+        palette.raised ? shadow.card : null,
         pressed && !isDisabled ? styles.pressed : null,
-        isDisabled ? styles.disabled : null,
         style,
       ]}
       {...pressableProps}
@@ -92,9 +95,6 @@ const styles = StyleSheet.create({
   default: {
     height: 60,
   },
-  disabled: {
-    opacity: 0.72,
-  },
   label: {
     ...typography.button,
     flexShrink: 1,
@@ -102,39 +102,5 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.82,
-  },
-});
-
-const buttonVariantStyles = StyleSheet.create({
-  danger: {
-    backgroundColor: colors.feedback.danger,
-    ...shadow.card,
-  },
-  ghost: {
-    backgroundColor: "transparent",
-  },
-  primary: {
-    backgroundColor: colors.brand.primary,
-    ...shadow.card,
-  },
-  secondary: {
-    backgroundColor: colors.surface.base,
-    borderColor: colors.border.default,
-    borderWidth: 1,
-  },
-});
-
-const buttonTextVariantStyles = StyleSheet.create({
-  danger: {
-    color: colors.text.inverse,
-  },
-  ghost: {
-    color: colors.text.primary,
-  },
-  primary: {
-    color: colors.text.primary,
-  },
-  secondary: {
-    color: colors.text.primary,
   },
 });

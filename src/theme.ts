@@ -10,6 +10,8 @@ export const colors = {
     primary: "#3E4958",
     muted: "#5F7380",
     inverse: "#FFFFFF",
+    /** Label of a switched-off filled button, on `surface.disabled`: 5.3:1. */
+    disabled: "#4F616D",
   },
   border: {
     default: "#D5DDE0",
@@ -19,6 +21,8 @@ export const colors = {
     base: "#FFFFFF",
     muted: "#F7F8F9",
     elevated: "#FFFFFF",
+    /** Fill of a switched-off filled button (TOW-260): grey, never a faded yellow. */
+    disabled: "#E6EAEC",
   },
   feedback: {
     danger: "#D94D48",
