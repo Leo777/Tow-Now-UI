@@ -9,6 +9,11 @@ export const colors = {
   text: {
     primary: "#3E4958",
     muted: "#5F7380",
+    /**
+     * Placeholder (example) text in a field (TOW-268): clearly lighter than typed
+     * text (#3E4958, 9.1:1) and labels (`muted`, 4.9:1), still 3.5:1 on white.
+     */
+    placeholder: "#7B8B95",
     inverse: "#FFFFFF",
     /** Label of a switched-off filled button, on `surface.disabled`: 5.3:1. */
     disabled: "#4F616D",

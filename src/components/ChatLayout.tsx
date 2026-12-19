@@ -260,7 +260,7 @@ export function ChatLayout({
               multiline
               onChangeText={composer.onChangeText}
               placeholder={composer.placeholder}
-              placeholderTextColor={colors.text.muted}
+              placeholderTextColor={colors.text.placeholder}
               style={styles.input}
               value={composer.value}
             />
