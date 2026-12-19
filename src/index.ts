@@ -44,6 +44,13 @@ export {
 export { IconButton, type IconButtonProps } from "./components/IconButton";
 export { ListRow, type ListRowProps } from "./components/ListRow";
 export {
+  MAP_TITLE_BAR_MAX_EXTENT,
+  MAP_TITLE_MAX_FONT_SCALE,
+  MAP_TITLE_PILL_HEIGHT,
+  MapTitleBar,
+  type MapTitleBarProps,
+} from "./components/MapTitleBar";
+export {
   CardBrandMark,
   cardBrandFrom,
   CashMark,
