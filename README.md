@@ -8,6 +8,10 @@ Shared theme, base components and map for the Tow Now customer
 - `theme`, `typography`: the palette, spacing, radii, shadows and text styles from Figma.
 - Components: `Button`, `TextField`, `IconButton`, `ListRow`, `BackArrowIcon`,
   `ScreenHeader`, `BottomSheet`, `ChoiceChip`, `Avatar`, `CircleAction`.
+- `TextField` takes an optional `prefix` (e.g. `"+48"`): fixed text on the input's line,
+  before the value and not part of it; screen readers hear it after the label
+  ("Numer telefonu, +48"). Placeholders in every field use `colors.text.placeholder`
+  (lighter than labels and typed text, so an example never looks filled in; TOW-268).
 - `BottomSheet` is static by default. Pass `expanded` and `onExpandedChange`
   (and optionally `compactContent`) to make it collapsible: a tap on the
   handle toggles it, a vertical drag on the handle snaps it compact or
