@@ -30,6 +30,11 @@ Shared theme, base components and map for the Tow Now customer
   `chatKeyboardLift`). A second tap on the same quick reply, send or retry within
   `CHAT_REPEAT_GUARD_MS` is dropped (`createRepeatGuard`). `avatar.initials` overrides the
   default initials (first two words of the name).
+- `MapTitleBar` (TOW-262): the top of a screen with a title over the map. The round
+  button (`leading`, optional `trailing`) and the title in a white pill at least as tall
+  as a `nav` IconButton (it grows with the system text size up to 2x). Nothing else
+  covers the map. The bar ends at `insets.top + 44` (at most `insets.top + 60` with
+  large text).
 - Icons drawn from Figma: `MenuIcon`, `CloseIcon`, `ChatIcon`, `PhoneIcon`,
   `SearchIcon`, `PlaceIcon`, `CrosshairIcon`, `RouteGlyph`, `MapLinkIcon`,
   `ChevronRightIcon`, `CheckIcon`, `AddIcon`, `SendIcon` (tinted with `color`); payment marks
