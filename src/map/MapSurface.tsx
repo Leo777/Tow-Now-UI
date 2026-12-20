@@ -394,6 +394,10 @@ function GoogleMap({
         showsUserLocation={Boolean(currentLocation) || hasLocated}
         style={StyleSheet.absoluteFill}
         toolbarEnabled={false}
+        // The apps are light only (TOW-271): without this the Google map turns dark
+        // with the phone's dark theme while the sheets around it stay light. On
+        // Android it needs the apps' react-native-maps 1.20.1 patch (Maps SDK 19).
+        userInterfaceStyle="light"
       >
         <TowRouteOverlay maps={maps} routeCoordinates={routeCoordinates ?? []} />
         {/* Pins are native marker icons; see PinMarker for the per-OS prop. */}
