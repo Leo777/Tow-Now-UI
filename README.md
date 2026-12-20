@@ -44,7 +44,9 @@ Shared theme, base components and map for the Tow Now customer
   `ChevronRightIcon`, `CheckIcon`, `AddIcon`, `SendIcon` (tinted with `color`); payment marks
   `CardBrandMark`, `CashMark`, `PaymentMethodMark`.
 - Map: `MapSurface` (Google Maps with the glossy pickup and dropoff pins, brand-colour route and
-  the cab-anchored truck marker, optional "show my location" button via `locate`), marker components
+  the cab-anchored truck marker, optional "show my location" button via `locate`; always the light
+  map style, whatever the phone's theme: on Android the app must apply the `react-native-maps`
+  1.20.1 patch that adds `userInterfaceStyle`, see TOW-271), marker components
   (`PIN_SIZE`, `PIN_TIP`) and the map-fit helpers.
 - Formatting: `formatPLN`, `formatDistanceKm`, `formatDurationMinutes`,
   `formatClockTime`, `formatPolishPhone`.
