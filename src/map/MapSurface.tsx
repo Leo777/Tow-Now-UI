@@ -204,10 +204,10 @@ export function TowRouteOverlay({
       }
       lineCap="round"
       lineJoin="round"
+      // strokeColor only: react-native-maps 1.29 turns strokeColors into Android
+      // spans, and Google Maps throws when they are set on a line with no points
+      // yet, crashing the app on every map (TOW-291).
       strokeColor={colors.brand.primary}
-      // iOS Google polylines seed `spans` with a nil colour at init, and spans
-      // win over strokeColor; strokeColors rebuilds them (ignored on Android).
-      strokeColors={[colors.brand.primary]}
       strokeWidth={5}
     />
   );
@@ -396,7 +396,7 @@ function GoogleMap({
         toolbarEnabled={false}
         // The apps are light only (TOW-271): without this the Google map turns dark
         // with the phone's dark theme while the sheets around it stay light. On
-        // Android it needs the apps' react-native-maps 1.20.1 patch (Maps SDK 19).
+        // Android react-native-maps 1.21+ sets it before the map first draws.
         userInterfaceStyle="light"
       >
         <TowRouteOverlay maps={maps} routeCoordinates={routeCoordinates ?? []} />
